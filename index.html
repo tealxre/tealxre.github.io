@@ -2,169 +2,343 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>tlrOS!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="supported-color-schemes" content="only light light">
+  <meta name="description" content="tealore — musician, sound designer, artist, photographer, graphic designer. tlrOS 2.0 personal space.">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="tealore's space">
+  <meta property="og:description" content="Musician, sound designer, artist, photographer, graphic designer. Listen to the playlist and spin the dials.">
+  <title>tealore's space</title>
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="preload" href="IntraNet.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="matrix-bg.js" defer></script>
   <script src="script.js" defer></script>
-  <meta name="color-scheme" content="only dark">
-  <link rel="icon" type="image/png" href="./images/icon.png">
-  <link rel="apple-touch-icon" href="./images/icon.png">
 </head>
 <body>
 
-  <!-- НОВЫЙ ДИНАМИЧЕСКИЙ LOADER С КРУТЯЩИМСЯ ВИНИЛОМ -->
-  <div id="loading-screen">
-    <div class="disc-wrapper">
-      <img src="./images/loading.png" alt="Loading..." class="loading-disc">
+  <!-- BOOT LOADER — spinning hamster disc -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__disc"><img src="images/loading.png" alt=""></div>
+      <div class="loader__meta">
+        <div class="loader__brand">TLR.OS <span>2.0</span></div>
+        <div class="loader__bar"><i></i></div>
+        <div class="loader__sub">booting tealore.space</div>
+      </div>
     </div>
   </div>
 
-  <div id="bg-layer"></div>
-
-  <nav id="top-bar">
-    <div class="menu-left">
-      <span class="os-brand">[ tlrOS v0.67 ]</span>
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">File</a>
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Edit</a>
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">View</a>
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">History</a>
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Help</a>
-    </div>
-    <div class="menu-right">
-      <span id="sys-clock">00:00</span>
-    </div>
-  </nav>
-
-  <div class="workspace">
-    <main class="terminal fastfetch-term">
-      <div class="prompt">
-        <span class="user">tealore</span>@<span class="host">localhost</span>:<span class="path">~</span>$ fastfetch
-      </div>
-
-      <div class="fetch-container">
-        <div class="logo-box">
-          <img src="./images/logo.png" alt="tealore logo">
-        </div>
-
-        <div class="info-box">
-          <div class="title">
-            <span class="username">tealore</span>@<span class="hostname">localhost</span>
-          </div>
-          <div class="separator">• ━──────≪ ✷ ≫──────━ •</div>
-
-          <div class="info-line">
-            <span class="key">OS</span>: tlrOS v0.67 x86_64
-          </div>
-          <div class="info-line">
-            <span class="key">Roles</span>: Musician, Sound Designer, Artist, Photographer, Graphic Designer, IT Enthusiast
-          </div>
-
-          <div class="separator">• ━──────≪ ✷ ≫──────━ •</div>
-
-          <div class="info-line">
-            <span class="key">Host (Main)</span>: RTX 4060 Ti, i5-12400F, 32GB DDR4
-          </div>
-          <div class="info-line">
-            <span class="key">Host (Portable)</span>: MacBook Air M1 (8/256)
-          </div>
-          <div class="info-line">
-            <span class="key">Mobile (Daily)</span>: Nothing Phone (3a) Pro
-          </div>
-          <div class="info-line">
-            <span class="key">Mobile (Lab)</span>: iPhone Xs Max (jailbroken)
-          </div>
-
-          <div class="separator">• ━──────≪ ✷ ≫──────━ •</div>
-
-          <div class="info-line">
-            <span class="key">Music Software</span>: FL Studio & Ableton Live
-          </div>
-          <div class="info-line">
-            <span class="key">Most Used VSTs</span>: Vital, Serum 2, Ozone 11, Kilohearts, MeltaProduction, Chroma & PITCHMAP
-          </div>
-          <div class="info-line">
-            <span class="key">Art & Graphics Software</span>: Figma, FireAlpaca, Ibis Paint X, Snapseed
-          </div>
-          <div class="info-line">
-            <span class="key">Development Software</span>: Micro (CLI)... yes, I'm weird
-          </div>
-
-          <div class="separator">• ━──────≪ ✷ ≫──────━ •</div>
-
-          <div class="info-line">
-            <span class="key">My Music</span>: <a href="https://soundcloud.com/tealore" target="_blank">SoundCloud</a> / <a href="https://open.spotify.com/artist/3iN2E3VlQ4GpYIarupSbTe" target="_blank">Spotify</a>
-          </div>
-          <div class="info-line">
-            <span class="key">Telegram</span>: <a href="https://telegram.me/tlr_channel" target="_blank">Main Channel</a> / <a href="https://telegram.me/tlr_basement" target="_blank">Design Portfolio</a>
-          </div>
-          <div class="info-line">
-            <span class="key">OthersideCraft</span>: <a href="https://www.curseforge.com/minecraft/modpacks/othersidecraft" target="_blank">CurseForge</a>
-          </div>
-
-          <div class="colors" id="palette">
-            <div class="color-block cb-black" title="Click to set accent"></div>
-            <div class="color-block cb-red" title="Click to set accent"></div>
-            <div class="color-block cb-green" title="Click to set accent"></div>
-            <div class="color-block cb-yellow" title="Click to set accent"></div>
-            <div class="color-block cb-blue" title="Click to set accent"></div>
-            <div class="color-block cb-magenta" title="Click to set accent"></div>
-            <div class="color-block cb-cyan" title="Click to set accent"></div>
-            <div class="color-block cb-white" title="Click to set accent"></div>
-            <div class="color-block cb-bright-black" title="Click to set accent"></div>
-            <div class="color-block cb-bright-red" title="Click to set accent"></div>
-            <div class="color-block cb-bright-green" title="Click to set accent"></div>
-            <div class="color-block cb-bright-yellow" title="Click to set accent"></div>
-            <div class="color-block cb-bright-blue" title="Click to set accent"></div>
-            <div class="color-block cb-bright-magenta" title="Click to set accent"></div>
-            <div class="color-block cb-bright-cyan" title="Click to set accent"></div>
-            <div class="color-block cb-bright-white" title="Click to set accent"></div>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <main class="terminal meowplayer-term">
-      <div class="prompt">
-        <span class="user">tealore</span>@<span class="host">localhost</span>:<span class="path">~</span>$ meowplayer
-      </div>
-      
-      <div class="player-container">
-        <div class="track-art-box">
-          <img id="track-cover" src="./images/default-cover.jpg" alt="Track Cover">
-          <canvas id="cava-visualizer"></canvas>
-        </div>
-        
-        <div class="track-meta">
-          <div id="track-title" class="track-title">Loading...</div>
-          <div id="track-artist" class="track-artist">tealore</div>
-        </div>
-
-        <div class="progress-wrapper">
-          <span id="time-current" class="time-stamp">0:00</span>
-          <div class="progress-bar-container" id="progress-container">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
-          <span id="time-total" class="time-stamp">0:00</span>
-        </div>
-
-        <div class="player-controls">
-          <button id="btn-prev" class="ctrl-btn">[ &lt;&lt; ]</button>
-          <button id="btn-play" class="ctrl-btn">[ PLAY ]</button>
-          <button id="btn-next" class="ctrl-btn">[ &gt;&gt; ]</button>
-        </div>
-
-        <div class="info-group">
-          <div class="info-line">
-            <span class="key">Info</span>: m4a // 160 kbit/s  // Stereo
-          </div>
-          <div class="info-line">
-            <span class="key">Version</span>: meowplayer v0.67
-          </div>
-        </div>
-        
-      </div>
-    </main>
+  <!-- Ambient kinetic matrix background (ink glyphs on paper void) -->
+  <div id="matrixStream" class="bg-matrix" aria-hidden="true">
+    <canvas id="matrixCanvas" width="160" height="160"></canvas>
   </div>
+
+  <div class="app" id="app">
+    <div class="poster" id="poster">
+
+      <!-- TOP HUD -->
+      <header class="hud hud--top">
+        <div class="hud__chip hud__chip--brand">
+          <span class="dot" aria-hidden="true"></span>
+          <span>TLR.OS<span class="hide-sm"> 2.0 // REV-1</span></span>
+        </div>
+
+        <div class="hud__chip hud__identity"><span class="accent">tealore</span>@localhost<span class="caret" aria-hidden="true"></span></div>
+
+        <div class="hud__chip hud__chip--status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="clock">00:00</span>
+          <span class="hud__sep hide-sm" aria-hidden="true">//</span>
+          <span class="hide-sm">STATUS:&nbsp;</span><strong class="accent hide-sm">ACTIVE</strong>
+        </div>
+      </header>
+
+      <!-- PRINT FRAME + SPINE -->
+      <div class="frame" aria-hidden="true">
+        <span class="frame__node frame__node--top"></span>
+        <span class="frame__node frame__node--bottom"></span>
+        <i class="frame__mark frame__mark--tl"></i>
+        <i class="frame__mark frame__mark--tr"></i>
+        <i class="frame__mark frame__mark--bl"></i>
+        <i class="frame__mark frame__mark--br"></i>
+      </div>
+
+      <main class="layout">
+      <section class="welcome card" aria-labelledby="welcomeTitle">
+        <h1 class="welcome__title" id="welcomeTitle">
+          <span class="sr-only">Welcome to tealore’s personal space</span>
+        </h1>
+        <p class="welcome__sub">to my personal space :)</p>
+
+        <div class="welcome__bio">
+          <p>Hi, I’m <strong>tealore</strong>! I make music as <strong>tealxre</strong>, design sounds, draw, take photos and work on graphic design. I also love tinkering with tech.</p>
+        </div>
+
+        <div class="ticker" aria-hidden="true">
+          <div class="ticker__track">
+            <span>MUSICIAN ✦ SOUND DESIGNER ✦ ARTIST ✦ PHOTOGRAPHER ✦ GRAPHIC DESIGNER ✦ IT ENTHUSIAST ✦&nbsp;</span>
+            <span>MUSICIAN ✦ SOUND DESIGNER ✦ ARTIST ✦ PHOTOGRAPHER ✦ GRAPHIC DESIGNER ✦ IT ENTHUSIAST ✦&nbsp;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYER DECK -->
+      <section class="deck card" aria-label="Music player">
+        <div class="deck__main">
+          <div class="deck__display">
+            <header class="deck__bar">
+              <span class="deck__now">
+                <i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>
+                NOW PLAYING
+              </span>
+              <span class="deck__count">TRACK <b id="trackIndex">--</b> / <span id="trackTotal">--</span></span>
+            </header>
+            <div class="track" id="trackCard" aria-live="polite">
+              <div class="track__title" id="trackTitle">Loading…</div>
+              <div class="track__artist" id="trackArtist"></div>
+            </div>
+            <div class="viz">
+              <canvas class="viz__canvas" id="vizCanvas" aria-hidden="true"></canvas>
+            </div>
+            <div class="playlist" id="playlist" role="group" aria-label="Playlist"></div>
+          </div>
+
+          <div class="deck__dock">
+            <!-- Solid vector iPod -->
+            <div class="ipod" id="ipod">
+              <div class="ipod__screen" aria-hidden="true">
+                <svg class="ipod__mascot" viewBox="0 0 152 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M14.5 43H0L51.0143 8C44.1647 12.8985 38.8131 19.7577 35.7798 27.7575L14.5 43Z" fill="var(--hot)"/>
+                  <path d="M33 43C33 37.6327 33.9834 32.4951 35.7798 27.7575L14.5 43H33Z" fill="black"/>
+                  <path d="M33 43C33 66.7482 52.2518 86 76 86V0C66.6821 0 58.0565 2.96375 51.0143 8C44.1647 12.8985 38.8131 19.7577 35.7798 27.7575L43.1197 22.5C40.9635 26.983 39.0626 31.6245 38.5 35C37 44 33 43 33 43Z" fill="var(--hot)"/>
+                  <path d="M33 43C33 43 37 44 38.5 35C39.0626 31.6245 40.9635 26.983 43.1197 22.5L35.7798 27.7575C33.9834 32.4951 33 37.6327 33 43Z" fill="black"/>
+                  <path d="M55 31L57.6942 39.2918H66.4127L59.3593 44.4164L62.0534 52.7082L55 47.5836L47.9466 52.7082L50.6407 44.4164L43.5873 39.2918H52.3058L55 31Z" fill="black"/>
+                  <path d="M137.5 43H152L100.986 8C107.835 12.8985 113.187 19.7577 116.22 27.7575L137.5 43Z" fill="var(--hot)"/>
+                  <path d="M119 43C119 37.6327 118.017 32.4951 116.22 27.7575L137.5 43H119Z" fill="black"/>
+                  <path d="M119 43C119 66.7482 99.7482 86 76 86V0C85.3179 0 93.9436 2.96375 100.986 8C107.835 12.8985 113.187 19.7577 116.22 27.7575L108.88 22.5C111.037 26.983 112.937 31.6245 113.5 35C115 44 119 43 119 43Z" fill="var(--hot)"/>
+                  <path d="M119 43C119 43 115 44 113.5 35C112.937 31.6245 111.037 26.983 108.88 22.5L116.22 27.7575C118.017 32.4951 119 37.6327 119 43Z" fill="black"/>
+                  <path d="M97 31L94.3058 39.2918H85.5873L92.6407 44.4164L89.9466 52.7082L97 47.5836L104.053 52.7082L101.359 44.4164L108.413 39.2918H99.6942L97 31Z" fill="black"/>
+                </svg>
+              </div>
+
+              <div class="ipod__wheel" id="ipodWheel">
+                <button class="ipod__btn ipod__btn--play" id="btnPlay" type="button" aria-label="Play or pause" title="Play / pause [SPACE]">
+                  <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 19,12 8,19" fill="currentColor"/></svg>
+                  <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>
+                </button>
+                <button class="ipod__btn ipod__btn--prev" id="btnPrev" type="button" aria-label="Previous track" title="Previous track">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="11,6 3,12 11,18" fill="currentColor"/><polygon points="20,6 12,12 20,18" fill="currentColor"/></svg>
+                </button>
+                <button class="ipod__btn ipod__btn--next" id="btnNext" type="button" aria-label="Next track" title="Next track">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="4,6 12,12 4,18" fill="currentColor"/><polygon points="13,6 21,12 13,18" fill="currentColor"/></svg>
+                </button>
+                <button class="ipod__vol" id="ipodVolume" type="button" aria-label="Volume level. Click to mute, scroll to adjust" title="Click to mute · scroll to adjust">50%</button>
+                <div class="ipod__knob" id="ipodKnob" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0" title="Drag in circles or scroll to adjust volume"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="deck__foot">
+          <span class="deck__star" aria-hidden="true">
+            <svg viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg"><path d="M19.9187 0L22.9087 17.8212L39.8373 11.5L25.8987 23L39.8373 34.5L22.9087 28.1788L19.9187 46L16.9287 28.1788L0.000116348 34.5L13.9387 23L0.000116348 11.5L16.9287 17.8212L19.9187 0Z" fill="currentColor"/></svg>
+          </span>
+          <span class="deck__spec"><span id="trackFormat"></span><span id="trackChannels" class="hide-sm"></span></span>
+          <div class="palette" id="palette" role="group" aria-label="Accent theme">
+            <button class="chip" type="button" data-theme="red" style="background-color:#ff0051" aria-label="Hot pink theme" title="Hot pink"></button>
+            <button class="chip" type="button" data-theme="orange" style="background-color:#ff7a00" aria-label="Orange theme" title="Orange"></button>
+            <button class="chip" type="button" data-theme="yellow" style="background-color:#ffcc00" aria-label="Yellow theme" title="Yellow"></button>
+            <button class="chip" type="button" data-theme="green" style="background-color:#22c55e" aria-label="Green theme" title="Green"></button>
+            <button class="chip" type="button" data-theme="cyan" style="background-color:#0ea5e9" aria-label="Cyan theme" title="Cyan"></button>
+            <button class="chip" type="button" data-theme="blue" style="background-color:#2563eb" aria-label="Blue theme" title="Blue"></button>
+            <button class="chip" type="button" data-theme="violet" style="background-color:#8b5cf6" aria-label="Violet theme" title="Violet"></button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- SEEK DISC — drag / scroll around to scrub the track -->
+      <div class="disc disc--seek" id="discSeek" role="slider" aria-label="Track position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" title="Drag or scroll around the disc to seek">
+        <div class="disc__ring" aria-hidden="true"></div>
+        <div class="disc__spin" id="seekSpin">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <path id="seekTextPath" d="M 200,200 m -111,0 a 111,111 0 1,1 222,0 a 111,111 0 1,1 -222,0" fill="none"/>
+            </defs>
+            <circle cx="200" cy="200" r="198" fill="var(--ink)"/>
+            <g fill="none" stroke="#f5f4f0">
+              <circle cx="200" cy="200" r="191" stroke-opacity="0.14" stroke-width="1.5"/>
+              <circle cx="200" cy="200" r="183" stroke-opacity="0.06"/>
+              <circle cx="200" cy="200" r="175" stroke-opacity="0.05"/>
+              <circle cx="200" cy="200" r="167" stroke-opacity="0.06"/>
+              <circle cx="200" cy="200" r="159" stroke-opacity="0.05"/>
+              <circle cx="200" cy="200" r="151" stroke-opacity="0.06"/>
+            </g>
+            <circle cx="200" cy="200" r="142" fill="none" stroke="var(--yel)" stroke-width="3.5"/>
+            <g class="disc-ticks" stroke="var(--hot)" stroke-width="2.6" stroke-linecap="round">
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(0 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(9 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(18 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(27 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(36 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(45 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(54 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(63 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(72 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(81 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(90 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(99 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(108 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(117 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(126 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(135 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(144 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(153 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(162 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(171 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(180 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(189 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(198 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(207 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(216 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(225 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(234 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(243 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(252 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(261 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(270 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(279 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(288 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(297 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(306 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(315 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(324 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(333 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(342 200 200)"/>
+              <line x1="200" y1="138" x2="200" y2="118" transform="rotate(351 200 200)"/>
+            </g>
+            <text font-family="IntraNet, monospace" font-size="12.5" fill="#f5f4f0" fill-opacity="0.45" letter-spacing="2.1">
+              <textPath href="#seekTextPath" startOffset="0">TEALORE // SIDE A // 33⅓ RPM // SIGNAL 2376 // KEEP IT LOUD //</textPath>
+            </text>
+            <circle cx="200" cy="200" r="56" fill="var(--hot)"/>
+            <circle cx="200" cy="200" r="49" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            <path transform="translate(200 200)" fill="var(--ink)" d="M0-43 7-11 37-21 13 0 37 21 7 11 0 43-7 11-37 21-13 0-37-21-7-11Z"/>
+            <circle cx="200" cy="200" r="6" fill="var(--paper)"/>
+          </svg>
+        </div>
+        <svg class="disc__progress" viewBox="0 0 400 400" aria-hidden="true">
+          <circle id="seekArc" cx="200" cy="200" r="142" fill="none" stroke="var(--hot)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        </svg>
+        <div class="disc__sheen" aria-hidden="true"></div>
+        <span class="pill disc__time disc__time--total" id="timeTotal" title="Track length">0:00</span>
+        <span class="pill disc__time disc__time--current" id="timeCurrent" title="Elapsed time">0:00</span>
+      </div>
+
+      <!-- Selection belongs to the dial. Only the arrow opens a destination. -->
+      <div class="disc disc--select" id="discSelect" role="slider" aria-label="Choose a link" aria-describedby="linkHint" aria-controls="linksList" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="Turn to choose a link" tabindex="0" title="Drag, scroll or use arrow keys to choose a link">
+        <div class="disc__ring" aria-hidden="true"></div>
+        <div class="disc__spin" id="selectSpin">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="selectLineFade" x1="0" y1="138" x2="0" y2="16" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="var(--hot)" stop-opacity="1"/>
+                <stop offset="1" stop-color="var(--hot)" stop-opacity="0"/>
+              </linearGradient>
+              <path id="selectTextPath" d="M 74,200 A 126,126 0 0 1 326,200" fill="none"/>
+            </defs>
+            <circle cx="200" cy="200" r="198" fill="var(--ink)"/>
+            <g fill="none" stroke="#f5f4f0">
+              <circle cx="200" cy="200" r="191" stroke-opacity="0.14" stroke-width="1.5"/>
+              <circle cx="200" cy="200" r="178" stroke-opacity="0.05"/>
+              <circle cx="200" cy="200" r="168" stroke-opacity="0.06"/>
+              <circle cx="200" cy="200" r="156" stroke-opacity="0.05"/>
+              <circle cx="200" cy="200" r="146" stroke-opacity="0.06"/>
+            </g>
+            <circle id="selectTicks" cx="200" cy="200" r="184" fill="none" stroke="#f5f4f0" opacity=".38" stroke-width="12" pathLength="600" stroke-dasharray="2 98" stroke-dashoffset="1" transform="rotate(-90 200 200)"/>
+            <line x1="200" y1="26" x2="200" y2="9" stroke="var(--hot)" stroke-width="5"/>
+            <text font-family="IntraNet, monospace" font-size="11" fill="#f5f4f0" fill-opacity="0.42" letter-spacing="1.9">
+              <textPath href="#selectTextPath" startOffset="50%" text-anchor="middle">TEALORE // LINKS // TLR.OS</textPath>
+            </text>
+            <line x1="200" y1="138" x2="200" y2="16" stroke="url(#selectLineFade)" stroke-width="2.5"/>
+            <g fill="var(--hot)" class="dial-arrows">
+              <polygon points="189,306 211,306 200,318" opacity="0.2"/>
+              <polygon points="189,321 211,321 200,333" opacity="0.4"/>
+              <polygon points="189,336 211,336 200,348" opacity="0.6"/>
+              <polygon points="189,351 211,351 200,363" opacity="0.8"/>
+              <polygon points="189,366 211,366 200,378"/>
+            </g>
+          </svg>
+        </div>
+        <svg class="disc__hub" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="200" cy="200" r="58" fill="none" stroke="var(--hot)" stroke-width="2"/>
+          <circle cx="200" cy="200" r="49" fill="var(--hot)"/>
+          <circle cx="200" cy="200" r="31" fill="var(--ink)"/>
+          <text x="200" y="207" fill="#f5f4f0" font-family="IntraNet, monospace" font-size="20" text-anchor="middle" letter-spacing="1">TO</text>
+        </svg>
+        <div class="disc__sheen" aria-hidden="true"></div>
+        <span class="pill disc__pill disc__pill--rotate" aria-hidden="true">ROTATE</span>
+        <span class="pill disc__pill disc__pill--select" aria-hidden="true">SELECT</span>
+      </div>
+
+      <!-- LINKS MENU -->
+      <nav class="links card" id="links" aria-label="My resources">
+        <header class="links__bar">
+          <span>Links</span>
+          <span class="links__count"><b id="linkIndex">--</b> / <span id="linkTotal">05</span></span>
+        </header>
+        <div class="links__body">
+          <ul class="links__list" id="linksList"></ul>
+          <button id="linkOpen" type="button" aria-label="Open selected link" disabled>
+            <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M1 10H21V1L40 12 21 23V14H1Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <p id="linkHint">Spin the dial · Press the arrow</p>
+      </nav>
+
+      <!-- POLAROIDS -->
+      <div class="polaroid-row">
+        <button class="polaroid polaroid--1" type="button" data-photo="0" aria-label="Open polaroid: blue haired character">
+          <img src="Polaroid 1.jpg" alt="Blue-haired character with a yellow smiley pin" draggable="false" decoding="async">
+        </button>
+        <button class="polaroid polaroid--2" type="button" data-photo="1" aria-label="Open polaroid: pink haired character">
+          <img src="Polaroid 3.jpg" alt="Pink-haired character with cyan highlights" draggable="false" decoding="async">
+        </button>
+        <button class="polaroid polaroid--3" type="button" data-photo="2" aria-label="Open polaroid: red fox character">
+          <img src="Polaroid 2.jpg" alt="Red fox character in dark clothes" draggable="false" decoding="async">
+        </button>
+      </div>
+
+      </main>
+      <!-- BOTTOM HUD -->
+      <footer class="hud hud--bottom">
+        <div class="hud__chip hud__chip--coords">
+          <span class="accent">CURSOR:</span>
+          <span id="hudCoords">X:0.50 Y:0.50</span>
+        </div>
+        <div class="hud__chip hud__chip--hint hide-sm">
+          [SPACE] PLAY &nbsp;·&nbsp; [M] MUTE &nbsp;·&nbsp; DRAG DISCS
+        </div>
+        <div class="hud__chip hud__chip--hint show-sm">[ MATRIX STREAM ]</div>
+      </footer>
+
+    </div>
+  </div>
+
+  <dialog id="photoOverlay" aria-labelledby="photoCap">
+    <figure class="lightbox">
+      <img id="photoImage" alt="">
+      <figcaption>
+        <button type="button" id="photoPrev" aria-label="Previous photo">←</button>
+        <span id="photoCap" aria-live="polite"></span>
+        <button type="button" id="photoNext" aria-label="Next photo">→</button>
+      </figcaption>
+    </figure>
+    <button id="photoClose" type="button" aria-label="Close photo" autofocus>×</button>
+  </dialog>
 
 </body>
 </html>
